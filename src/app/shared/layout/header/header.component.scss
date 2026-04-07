@@ -1,0 +1,118 @@
+.header {
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0px 3px 13.8px 1.2px rgba(152, 152, 152, 0.2);
+  padding: 16px 0 15px 0;
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* десктоп по умолчанию */
+.header__burger {
+  display: none;
+}
+
+.logo img {
+  display: block;
+}
+
+.menu {
+  /* меню строкой */
+}
+
+.menu__list {
+  list-style-type: none;
+  display: flex;
+  width: 489px;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__item {
+  list-style: none;
+}
+
+.menu__item a.active {
+  color: black;
+}
+
+.menu__link {
+  text-decoration: none;
+  font-size: 16px;
+  color: rgb(164, 107, 0);
+  line-height: 1;
+}
+
+.menu__link_active {
+  border-bottom: 1px solid grey;
+}
+
+.header__cart {
+  margin-left: 20px;
+}
+
+.menu__close {
+  display: none;
+}
+
+/* мобильный хедер – только до 424px */
+@media screen and (max-width: 424px) {
+  .header__container {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 390px;
+  }
+
+  .header__burger {
+    display: block;
+  }
+
+  .header__burger svg {
+    width: 36px;
+    height: 36px;
+    fill: rgb(250 215 167);
+    margin-right: 20px;
+  }
+
+  .menu {
+    display: none;         /* по умолчанию скрыто */
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    top: 0;
+    left: 0;
+    background: #000000c9;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu.open {
+    display: flex;         /* показываем, когда есть класс open */
+  }
+
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0 auto;
+  }
+
+  .menu__item {
+    margin: 15px 0;
+  }
+
+  .menu__close {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: rgb(250 215 167);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+}

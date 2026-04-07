@@ -1,0 +1,27 @@
+<section class="products">
+  <div class="container">
+    <h2 class="products__title">Описание пиццы</h2>
+    <div class="product-item">
+
+        <ng-template [ngIf]="product.image">
+          <div class="product__image">
+            <img src="{{product.image}}">
+          </div>
+        </ng-template>
+
+
+        <custom-title [title]="product.title | uppercase"></custom-title>
+
+
+        <div class="product__text">{{product.description | wordUpper: ['сыр', 'томат', 'сос']}}</div>
+        <div class="product__action" #elem>
+          <a class="btn product__btn btn-add-to-cart" routerLink="/order" [queryParams]="{product: product.title}">В корзину</a>
+
+        </div>
+
+        <!--  <div>{{product.datetime |date: 'full' | uppercase}}</div>-->
+
+
+    </div>
+  </div>
+</section>
